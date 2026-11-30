@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
 <style>
-  /* Layout: one narrow column of type on paper, a ruled ledger for the eight checks, no photos yet. */
+  /* Layout: a centred page that scales up on wide screens; type on paper, ruled sections. */
   :root {
     --ink: #111111;
     --graphite: #3B3B38;
@@ -28,7 +28,7 @@
     --display: "Source Serif 4", Georgia, "Times New Roman", serif;
     --body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
     --measure: 62ch;
-    --gutter: clamp(20px, 5vw, 64px);
+    --gutter: clamp(20px, 5vw, 88px);
     color-scheme: light;
   }
   * { box-sizing: border-box; }
@@ -38,45 +38,46 @@
     background: var(--paper);
     color: var(--graphite);
     font-family: var(--body);
-    font-size: 17px;
+    font-size: clamp(17px, 11.5px + 0.5vw, 20px);
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
   a { color: var(--ridge); text-underline-offset: 3px; }
   a:focus-visible, .btn:focus-visible { outline: 2px solid var(--ridge); outline-offset: 3px; }
-  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 var(--gutter); }
+  .wrap { max-width: 1360px; margin: 0 auto; padding: 0 var(--gutter); }
 
   header.site {
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 16px 32px; padding-top: 28px; padding-bottom: 28px;
+    gap: 16px 32px; padding-top: clamp(22px, 2.2vw, 36px); padding-bottom: clamp(22px, 2.2vw, 36px);
   }
-  .logo { color: var(--ink); display: block; width: min(280px, 62vw); }
+  .logo { color: var(--ink); display: block; width: clamp(220px, 24vw, 380px); max-width: 62vw; }
   .logo svg { display: block; width: 100%; height: auto; }
-  nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
-  nav a { color: var(--graphite); text-decoration: none; font-size: 15px; font-weight: 500; }
+  nav { display: flex; flex-wrap: wrap; gap: 8px clamp(22px, 2.6vw, 44px); }
+  nav a { color: var(--graphite); text-decoration: none; font-size: 0.92em; font-weight: 500; }
   nav a:hover { color: var(--ridge); text-decoration: underline; }
 
-  .hero { padding-top: clamp(40px, 9vw, 104px); padding-bottom: clamp(48px, 9vw, 112px); border-top: 1px solid var(--rule); }
+  main { border-top: 1px solid var(--rule); }
+  .hero { padding-top: clamp(48px, 9vw, 150px); padding-bottom: clamp(56px, 9vw, 160px); }
   .place { font-size: 14px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--pasture); margin: 0 0 20px; }
   h1 {
     font-family: var(--display); font-weight: 600; color: var(--ink);
-    font-size: clamp(34px, 5.6vw, 64px); line-height: 1.04; letter-spacing: -0.015em;
+    font-size: clamp(34px, 6vw, 104px); line-height: 1.02; letter-spacing: -0.02em;
     margin: 0 0 28px; text-wrap: balance;
   }
-  .lede { font-size: clamp(18px, 2.1vw, 21px); max-width: var(--measure); margin: 0; }
+  .lede { font-size: clamp(18px, 1.7vw, 28px); line-height: 1.45; max-width: 46ch; margin: 0; }
 
-  section { padding-top: clamp(48px, 7vw, 88px); padding-bottom: clamp(48px, 7vw, 88px); border-top: 1px solid var(--rule); }
-  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px 56px; }
+  section { padding-top: clamp(48px, 7vw, 120px); padding-bottom: clamp(48px, 7vw, 120px); border-top: 1px solid var(--rule); }
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 24px clamp(32px, 5vw, 96px); }
   h2 {
     font-family: var(--display); font-weight: 600; color: var(--ink);
-    font-size: clamp(26px, 3.2vw, 34px); line-height: 1.15; margin: 0; text-wrap: balance;
+    font-size: clamp(26px, 3vw, 48px); line-height: 1.12; margin: 0; text-wrap: balance;
   }
-  h3 { font-family: var(--body); font-size: 17px; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
+  h3 { font-family: var(--body); font-size: 1em; font-weight: 600; color: var(--ink); margin: 0 0 4px; }
   p { margin: 0 0 16px; max-width: var(--measure); }
   p:last-child { margin-bottom: 0; }
 
   .points { display: grid; gap: 28px; }
-  .bio { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 24px 32px; align-items: start; }
+  .bio { display: grid; grid-template-columns: minmax(0, clamp(220px, 22vw, 340px)) minmax(0, 1fr); gap: 24px clamp(28px, 3vw, 52px); align-items: start; }
   .bio img { display: block; width: 100%; height: auto; }
   img.wide { display: block; width: 100%; height: auto; margin-top: 28px; }
 
@@ -100,11 +101,11 @@
   .job ul { margin: 20px 0 0; padding-left: 1.1em; max-width: var(--measure); }
   .job li { margin-bottom: 6px; }
 
-  .contact .big { font-family: var(--display); font-size: clamp(26px, 3.6vw, 38px); color: var(--ink); line-height: 1.2; margin: 0 0 8px; }
+  .contact .big { font-family: var(--display); font-size: clamp(26px, 3.6vw, 52px); color: var(--ink); line-height: 1.2; margin: 0 0 8px; }
   .contact .big a { color: inherit; text-decoration: none; }
   .contact .big a:hover { color: var(--ridge); }
 
-  footer { border-top: 1px solid var(--rule); padding-top: 28px; padding-bottom: 40px; font-size: 14px; color: var(--stone); }
+  footer { border-top: 1px solid var(--rule); padding-top: 28px; padding-bottom: 40px; font-size: 0.82em; color: var(--stone); }
 
   @media (max-width: 720px) {
     .split { grid-template-columns: minmax(0, 1fr); }
